@@ -1,59 +1,290 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎯 Aplikasi Peminjaman Alat
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola peminjaman dan pengembalian alat dengan sistem role-based access control (Admin, Petugas, Peminjam).
 
-## About Laravel
+## 📋 Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Admin
+- ✅ Kelola User (Create, Read, Update, Delete)
+- ✅ Kelola Kategori Alat
+- ✅ Kelola Data Alat (inventori)
+- ✅ View Dashboard dengan statistik lengkap
+- ✅ Activity Logging
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Petugas
+- ✅ Verifikasi Peminjaman (Approve/Reject)
+- ✅ Catat Pengembalian Alat
+- ✅ Cetak Laporan Peminjaman
+- ✅ Cetak Laporan Pengembalian
+- ✅ Filter Laporan berdasarkan Tanggal dan Status
+- ✅ Perhitungan Denda Otomatis
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Peminjam
+- ✅ Browse Daftar Alat Tersedia
+- ✅ Ajukan Peminjaman Alat
+- ✅ Lihat Status Peminjaman
+- ✅ View History Peminjaman
+- ✅ Self Register
 
-## Learning Laravel
+## 🛠 Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Framework**: Laravel 12
+- **Database**: SQLite
+- **Frontend**: Bootstrap 5
+- **Icons**: Bootstrap Icons
+- **PHP Version**: 8.4.1
+- **Testing**: Pest
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📦 Instalasi
 
-## Laravel Sponsors
+### 1. Clone Repository
+```bash
+git clone <repository-url>
+cd peminjaman-alat
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Install Dependencies
+```bash
+composer install
+npm install && npm run build
+```
 
-### Premium Partners
+### 3. Setup Environment
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 4. Database Setup
+```bash
+php artisan migrate
+php artisan db:seed --class=TestDataSeeder
+```
 
-## Contributing
+### 5. Jalankan Server
+```bash
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Server akan berjalan di `http://127.0.0.1:8000`
 
-## Code of Conduct
+## 🔐 Demo Account
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Admin
+- Email: `admin@example.com`
+- Password: `password`
+- Akses: Kelola user, kategori, alat, dan melihat laporan
 
-## Security Vulnerabilities
+### Petugas
+- Email: `petugas@example.com`
+- Password: `password`
+- Akses: Verifikasi peminjaman, catat pengembalian, laporan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Peminjam
+- Email: `peminjam@example.com`
+- Password: `password`
+- Akses: Browse alat, ajukan peminjaman
 
-## License
+## 📁 Struktur Database
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Users Table
+- id (Primary Key)
+- name
+- email (unique)
+- password
+- role (admin, petugas, peminjam)
+- no_identitas
+- alamat
+- no_telp
+- timestamps
+- soft deletes
+
+### Kategoris Table
+- id (Primary Key)
+- nama (unique)
+- deskripsi
+- timestamps
+- soft deletes
+
+### Alats Table
+- id (Primary Key)
+- nama
+- deskripsi
+- kategori_id (Foreign Key)
+- jumlah
+- jumlah_tersedia
+- kondisi (baik, rusak, sedang_diperbaiki)
+- lokasi
+- timestamps
+- soft deletes
+
+### Peminjamen Table
+- id (Primary Key)
+- user_id (Foreign Key)
+- alat_id (Foreign Key)
+- tanggal_peminjaman
+- tanggal_pengembalian_rencana
+- tanggal_pengembalian_aktual (nullable)
+- jumlah
+- status (pending, disetujui, ditolak, dikembalikan)
+- keterangan
+- disetujui_oleh (Foreign Key - User)
+- disetujui_at
+- timestamps
+- soft deletes
+
+### Pengembalians Table
+- id (Primary Key)
+- peminjaman_id (Foreign Key)
+- tanggal_pengembalian
+- jumlah_dikembalikan
+- kondisi_alat (baik, rusak)
+- catatan
+- denda (decimal)
+- diterima_oleh (Foreign Key - User)
+- timestamps
+- soft deletes
+
+### Activity Logs Table
+- id (Primary Key)
+- user_id (Foreign Key)
+- aksi
+- model (nama model yang diakses)
+- model_id
+- deskripsi
+- timestamps
+
+## 🚀 Fitur & Workflow
+
+### Workflow Peminjaman Alat
+
+1. **Peminjam Browse Alat**
+   - Kunjungi menu "Daftar Alat"
+   - Filter berdasarkan kategori atau cari nama alat
+   - Lihat detail alat dan stok tersedia
+
+2. **Peminjam Ajukan Peminjaman**
+   - Klik "Pinjam" pada alat yang diinginkan
+   - Masukkan jumlah yang ingin dipinjam
+   - Tentukan tanggal pengembalian rencana
+   - Submit pengajuan
+
+3. **Petugas Verifikasi**
+   - Lihat daftar peminjaman pending di "Verifikasi Peminjaman"
+   - Lihat detail peminjaman
+   - Approve atau Reject dengan alasan
+
+4. **Petugas Catat Pengembalian**
+   - Kunjungi menu "Pengembalian"
+   - Klik "Catat Pengembalian"
+   - Pilih peminjaman yang dikembalikan
+   - Input jumlah dikembalikan, kondisi, denda (jika ada)
+   - Submit
+
+5. **Peminjam Lihat Status**
+   - Kunjungi "Peminjaman Saya"
+   - Lihat status di tab sesuai status (Pending/Aktif/Selesai)
+   - Lihat detail pengembalian dan denda (jika ada)
+
+### Fitur Admin
+
+1. **Kelola User**
+   - Create user baru dengan role tertentu
+   - Edit informasi user
+   - Hapus user
+
+2. **Kelola Kategori**
+   - Tambah kategori alat
+   - Edit kategori
+   - Hapus kategori
+
+3. **Kelola Alat**
+   - Tambah alat baru dengan kategori
+   - Edit detail alat, stok, kondisi
+   - Hapus alat dari inventori
+
+4. **Dashboard Admin**
+   - Total user
+   - Total alat
+   - Peminjaman pending
+   - Alat tersedia
+
+### Fitur Petugas
+
+1. **Verifikasi Peminjaman**
+   - Lihat daftar pengajuan peminjaman
+   - Approve peminjaman (update stok otomatis)
+   - Reject dengan alasan
+
+2. **Catat Pengembalian**
+   - Lihat peminjaman aktif
+   - Catat pengembalian
+   - Hitung denda otomatis jika terlambat
+   - Update status menjadi dikembalikan
+
+3. **Laporan**
+   - Laporan Peminjaman dengan filter tanggal & status
+   - Laporan Pengembalian dengan filter tanggal
+   - Cetak laporan untuk dokumentasi
+
+### Activity Logging
+
+Sistem mencatat setiap aktivitas penting:
+- Login/Logout
+- Create/Update/Delete user, kategori, alat
+- Approve/Reject peminjaman
+- Catat pengembalian
+
+## 🎨 UI/UX Features
+
+- ✅ Responsive Design (Mobile, Tablet, Desktop)
+- ✅ Modern Dashboard dengan Metric Cards
+- ✅ User-friendly Navigation
+- ✅ Bootstrap Icons Integration
+- ✅ Form Validation dengan Error Display
+- ✅ Status Badges dengan Color Coding
+- ✅ Tabbed Interface untuk Data Organization
+- ✅ Modal Dialog untuk Konfirmasi
+
+## 🔒 Security
+
+- ✅ Password Hashing (bcrypt)
+- ✅ CSRF Protection
+- ✅ SQL Injection Prevention (Eloquent ORM)
+- ✅ Role-based Access Control (Middleware)
+- ✅ Soft Deletes untuk Data Safety
+
+## 📝 Form Validation
+
+Semua form dilengkapi dengan validasi:
+- Required fields
+- Email format validation
+- Unique constraints (email, no_identitas)
+- Numeric validation
+- Date validation
+- File type validation (jika ada)
+
+## 🐛 Known Issues & Future Improvements
+
+### Fitur yang bisa dikembangkan:
+- [ ] PDF Export untuk Laporan
+- [ ] Email Notification
+- [ ] SMS Reminder untuk Pengembalian
+- [ ] Dashboard Chart/Graph
+- [ ] Barcode/QR Code untuk Alat
+- [ ] Multi-language Support
+- [ ] Dark Mode Theme
+- [ ] API REST untuk Mobile App
+- [ ] Import/Export Data Excel
+
+## 📧 Support
+
+Untuk pertanyaan atau laporan bug, silahkan hubungi tim pengembang.
+
+## 📄 Lisensi
+
+Project ini bersifat open source untuk keperluan pendidikan.
+
+---
+
+**Selamat menggunakan Aplikasi Peminjaman Alat!** 🎉
