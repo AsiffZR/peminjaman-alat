@@ -46,13 +46,6 @@
                         </p>
                     </div>
                 </div>
-
-                <div class="text-center mt-4 text-white">
-                    <p style="font-size: 0.9rem;">Demo Account:</p>
-                    <small>Admin: admin@example.com | Pass: password</small><br>
-                    <small>Petugas: petugas@example.com | Pass: password</small><br>
-                    <small>Peminjam: peminjam@example.com | Pass: password</small>
-                </div>
             </div>
         </div>
     </div>
